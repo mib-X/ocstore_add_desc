@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modification>
+    <code>additional_description_categories</code>
+    <name>Additional description for categories</name>
+    <version>1.0.0</version>
+    <author>mib-X</author>
+
+    <file path="admin\controller\catalog\category.php">
+        <operation>
+            <search><![CDATA[$data['entry_description'] = $this->language->get('entry_description');
+]]></search>
+            <add position="after"><![CDATA[$data['entry_add_description'] = $this->language->get('entry_add_description');
+]]></add>
+        </operation>
+    </file>
+
+    <file path="admin/language/ru-ru/catalog/category.php">
+        <operation>
+            <search><![CDATA[$_['entry_description']          	= 'Описание';
+]]></search>
+            <add position="after"><![CDATA[
+			$_['entry_add_description']          	= 'Доп Описание';
+      ]]></add>
+        </operation>
+    </file>
+    <file path="admin/language/en-gb/catalog/category.php">
+        <operation>
+            <search><![CDATA[$_['entry_description']      = 'Description';
+]]></search>
+            <add position="after"><![CDATA[
+			$_['entry_add_description']          	= 'Additonal description';
+      ]]></add>
+        </operation>
+    </file>
+    <file path="admin/language/uk-ua/catalog/category.php">
+        <operation>
+            <search><![CDATA[$_['entry_description']      = 'Опис';
+]]></search>
+            <add position="after"><![CDATA[
+			$_['entry_add_description']          	= 'Додат опис';
+      ]]></add>
+        </operation>
+    </file>
+    <file path="admin/model/catalog/category.php">
+        <operation>
+            <search><![CDATA[$this->db->query("INSERT INTO " . DB_PREFIX . "category_description SET category_id = '" . (int)$category_id . "', language_id = '" . (int)$language_id . "', name = '" . $this->db->escape($value['name']) . "', description = '" . $this->db->escape($value['description']) . "', meta_title = '" . $this->db->escape($value['meta_title']) . "', meta_h1 = '" . $this->db->escape($value['meta_h1']) . "', meta_description = '" . $this->db->escape($value['meta_description']) . "', meta_keyword = '" . $this->db->escape($value['meta_keyword']) . "'");
+]]></search>
+            <add position="replace"><![CDATA[$this->db->query("INSERT INTO " . DB_PREFIX . "category_description SET category_id = '" . (int)$category_id . "', language_id = '" . (int)$language_id . "', name = '" . $this->db->escape($value['name']) . "', description = '" . $this->db->escape($value['description']) . "', add_description = '" . $this->db->escape($value['add_description']) . "', meta_title = '" . $this->db->escape($value['meta_title']) . "', meta_h1 = '" . $this->db->escape($value['meta_h1']) . "', meta_description = '" . $this->db->escape($value['meta_description']) . "', meta_keyword = '" . $this->db->escape($value['meta_keyword']) . "'");
+      ]]></add>
+        </operation>
+        <operation>
+            <search><![CDATA['description'      => $result['description']
+]]></search>
+            <add position="replace"><![CDATA[				'description'      => $result['description'],
+				'add_description'      => $result['add_description'],
+
+]]></add>
+        </operation>
+    </file>
+    <file path="admin/view/template/catalog/category_form.tpl">
+        <operation>
+            <search><![CDATA[<label class="col-sm-2 control-label" for="input-meta-title<?php echo $language['language_id']; ?>"><?php echo $entry_meta_title; ?></label>
+
+]]></search>
+            <add position="before"><![CDATA[
+			                    <label class="col-sm-2 control-label" for="input-add_description<?php echo $language['language_id']; ?>"><?php echo $entry_add_description; ?></label>
+                    <div class="col-sm-10">
+                      <textarea name="category_description[<?php echo $language['language_id']; ?>][add_description]" placeholder="<?php echo $entry_add_description; ?>" id="input-add_description<?php echo $language['language_id']; ?>" data-lang="<?php echo $lang; ?>" class="form-control summernote"><?php echo isset($category_description[$language['language_id']]) ? $category_description[$language['language_id']]['add_description'] : ''; ?></textarea>
+                    </div>
+                  </div>
+                  <div class="form-group">
+
+      ]]></add>
+        </operation>
+    </file>
+
+
+    <file path="catalog/controller/product/category.php">
+        <operation>
+            <search><![CDATA[$this->load->model('tool/image');
+]]></search>
+            <add position="after"><![CDATA[$this->load->model('setting/setting');
+
+        $data['ad_show'] = $this->config->get('additional_description_show');
+        $data['ad_status'] = $this->config->get('additional_description_status');
+      ]]></add>
+        </operation>
+    </file>
+    <file path="catalog/view/theme/default/template/product/category.tpl">
+        <operation>
+            <search><![CDATA[<div class="col-sm-10"><?php echo $description; ?></div>
+]]></search>
+            <add position="after"><![CDATA[<?php } ?>
+        <?php if ($add_description && $ad_status && $ad_show) { ?>
+        <div class="col-sm-10"><?php echo $add_description; ?></div>
+      ]]></add>
+        </operation>
+    </file>
+    <file path="catalog/view/theme/chameleon/template/product/category.php">
+        <operation>
+            <search><![CDATA[<?php if ($categories && isset($show_subcategories) && ($show_subcategories ==1) ) { ?>
+]]></search>
+            <add position="before"><![CDATA[
+
+            <?php if ($add_description) { ?>
+            <div class="category_description psbt">
+				<div><?php echo $description; ?></div>
+				</div>
+			<?php } ?>
+		  </div>
+      ]]></add>
+        </operation>
+
+    </file>
+</modification>
+
