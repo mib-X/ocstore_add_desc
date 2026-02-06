@@ -2,7 +2,7 @@
 <modification>
     <code>additional_description_categories</code>
     <name>Additional description for categories</name>
-    <version>1.0.5</version>
+    <version>1.0.8</version>
     <author>mib-X</author>
 
     <file path="admin/controller/catalog/category.php">
@@ -104,7 +104,7 @@
 ]]></search>
             <add position="before"><![CDATA[
             <?php if ($add_description) { ?>
-            <div class="category_description psbt">
+            <div class="category_description psbt add_desc">
 				<div><?php echo $add_description; ?></div>
 				</div>
 			<?php } ?>
